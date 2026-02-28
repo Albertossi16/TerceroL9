@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Lección 9 – Triángulo Rectángulo y Razones Trigonométricas | Colegio Escolaris</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --naranja: #db6015;
+            --amarillo: #f7be00;
+            --azul: #244b5a;
+            --rojo: #993921;
+            --bg: #f0f8ff;
+            --blanco: #fff;
+            --sombra: 0 8px 32px rgba(36, 75, 90, .12);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .pres {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 80px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .5s, transform .5s;
+            transform: translateX(60px);
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0);
+        }
+
+        .slide.exit-left {
+            opacity: 0;
+            transform: translateX(-60px);
+        }
+
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            background: var(--azul);
+            color: #fff;
+            border: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+            transition: all .3s;
+        }
+
+        .nav-arrow:hover {
+            background: var(--naranja);
+            transform: translateY(-50%) scale(1.12);
+        }
+
+        .nav-arrow:active {
+            transform: translateY(-50%) scale(.95);
+        }
+
+        .nav-left {
+            left: 18px;
+        }
+
+        .nav-right {
+            right: 18px;
+        }
+
+        .nav-arrow:disabled {
+            opacity: .3;
+            cursor: default;
+            transform: translateY(-50%);
+        }
+
+        .nav-arrow:disabled:hover {
+            background: var(--azul);
+            transform: translateY(-50%);
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--naranja), var(--amarillo));
+            transition: width .4s;
+            z-index: 100;
+            border-radius: 0 3px 0 0;
+        }
+
+        .slide-num {
+            position: fixed;
+            bottom: 14px;
+            right: 24px;
+            font-size: 13px;
+            color: var(--azul);
+            opacity: .7;
+            z-index: 100;
+        }
+
+        h1 {
+            font-size: 2.4em;
+            font-weight: 700;
+            color: var(--azul);
+            margin-bottom: 16px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 1.7em;
+            font-weight: 700;
+            color: var(--azul);
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--naranja);
+            margin-bottom: 10px;
+        }
+
+        p,
+        .desc {
+            font-size: 1.1em;
+            color: #333;
+            text-align: center;
+            line-height: 1.6;
+            max-width: 700px;
+        }
+
+        .card {
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 36px 40px;
+            box-shadow: var(--sombra);
+            max-width: 780px;
+            width: 100%;
+        }
+
+        .hl-orange {
+            background: linear-gradient(135deg, var(--naranja), var(--rojo));
+            color: #fff;
+            padding: 18px 32px;
+            border-radius: 14px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-align: center;
+            margin: 16px auto;
+            max-width: 560px;
+            box-shadow: 0 4px 20px rgba(219, 96, 21, .3);
+        }
+
+        .hl-blue {
+            background: linear-gradient(135deg, var(--azul), #1a6b8a);
+            color: #fff;
+            padding: 18px 32px;
+            border-radius: 14px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-align: center;
+            margin: 16px auto;
+            max-width: 560px;
+        }
+
+        .obj-list {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .obj-list li {
+            padding: 12px 18px;
+            margin: 8px 0;
+            background: var(--bg);
+            border-left: 5px solid var(--naranja);
+            border-radius: 0 12px 12px 0;
+            font-size: 1.05em;
+            color: var(--azul);
+            transition: transform .2s;
+        }
+
+        .obj-list li:hover {
+            transform: translateX(6px);
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--amarillo);
+            color: var(--azul);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: .85em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #fff8e1, #fff3c4);
+            border: 3px solid var(--amarillo);
+            border-radius: 16px;
+            padding: 24px 32px;
+            text-align: center;
+            margin: 16px auto;
+            max-width: 520px;
+        }
+
+        .formula-box .formula {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--azul);
+            margin: 8px 0;
+        }
+
+        .step-box {
+            background: var(--bg);
+            border-radius: 14px;
+            padding: 20px 28px;
+            margin: 14px auto;
+            max-width: 560px;
+            text-align: left;
+        }
+
+        .step-box .step {
+            font-size: 1.1em;
+            color: #333;
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        .step-box .step strong {
+            color: var(--naranja);
+        }
+
+        .step-box .result {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--azul);
+            text-align: center;
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--blanco);
+            border-radius: 10px;
+            border: 2px solid var(--amarillo);
+        }
+
+        .svg-fig {
+            display: flex;
+            justify-content: center;
+            margin: 16px auto;
+        }
+
+        /* Contenedores para comparaciones */
+        .flex-row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .flex-col {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .qbox {
+            max-width: 650px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .q-item {
+            margin-bottom: 20px;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 14px;
+        }
+
+        .q-item.hidden {
+            display: none;
+        }
+
+        .q-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--azul);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .q-opts {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .q-btn {
+            background: var(--blanco);
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all .3s;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .q-btn:hover:not(:disabled) {
+            border-color: var(--naranja);
+            background: #fff8f0;
+        }
+
+        .q-btn.ok {
+            background: #e6f9ee;
+            border-color: #2d8659;
+            color: #2d8659;
+            font-weight: 600;
+        }
+
+        .q-btn.no {
+            background: #fde8e8;
+            border-color: var(--rojo);
+            color: var(--rojo);
+        }
+
+        .q-fb {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: .95em;
+            display: none;
+            text-align: center;
+        }
+
+        .q-fb.show {
+            display: block;
+        }
+
+        .q-fb.good {
+            background: #e6f9ee;
+            color: #1a6b3a;
+            border: 1px solid #b2e4c8;
+        }
+
+        .q-fb.bad {
+            background: #fde8e8;
+            color: var(--rojo);
+            border: 1px solid #f5c2c2;
+        }
+
+        .retry {
+            display: none;
+            margin: 10px auto 0;
+            padding: 8px 24px;
+            background: var(--naranja);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: .95em;
+            font-weight: 600;
+            font-family: inherit;
+        }
+
+        .retry:hover {
+            background: var(--rojo);
+        }
+
+        .g-card {
+            background: var(--blanco);
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 8px 0;
+            text-align: center;
+            transition: all .3s;
+        }
+
+        .g-card:hover {
+            border-color: var(--amarillo);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .08);
+        }
+
+        .g-expr {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--azul);
+            margin-bottom: 10px;
+        }
+
+        .g-opts {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .g-opts button {
+            padding: 8px 18px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-size: .9em;
+            font-weight: 600;
+            transition: all .3s;
+            font-family: inherit;
+        }
+
+        .g-opts button:hover:not(:disabled) {
+            border-color: var(--naranja);
+        }
+
+        .g-opts button.ok {
+            background: #e6f9ee;
+            border-color: #2d8659;
+            color: #2d8659;
+        }
+
+        .g-opts button.no {
+            background: #fde8e8;
+            border-color: var(--rojo);
+            color: var(--rojo);
+        }
+
+        .g-fb {
+            font-size: .9em;
+            margin-top: 6px;
+            min-height: 20px;
+            font-weight: 600;
+        }
+
+        .meta-list {
+            list-style: none;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .meta-list li {
+            padding: 14px 18px;
+            margin: 10px 0;
+            background: var(--blanco);
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+            font-size: 1.05em;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .meta-list li .ic {
+            font-size: 1.5em;
+        }
+
+        .emoji-big {
+            font-size: 3em;
+            margin-bottom: 12px;
+            display: block;
+            text-align: center;
+        }
+
+        .anim-float {
+            animation: floaty 3s ease-in-out infinite;
+        }
+
+        @keyframes floaty {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* Tablas para razones trigonométricas */
+        .trig-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--amarillo);
+        }
+
+        .trig-table th {
+            background: linear-gradient(135deg, var(--azul), #1a6b8a);
+            color: #fff;
+            padding: 10px;
+            font-weight: 600;
+            width: 50%;
+            border-right: 1px solid rgba(255, 255, 255, .2);
+        }
+
+        .trig-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .trig-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .trig-table td.ratio-def {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--azul);
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            font-weight: 400;
+            color: inherit;
+            vertical-align: middle;
+            margin-left: 6px;
+            margin-right: 2px;
+        }
+
+        .frac span:first-child {
+            border-bottom: 1px solid currentColor;
+            padding-bottom: 2px;
+            padding-left: 4px;
+            padding-right: 4px;
+        }
+
+        .frac span:last-child {
+            padding-top: 2px;
+            padding-left: 4px;
+            padding-right: 4px;
+        }
+
+        @media(max-width:700px) {
+            .slide {
+                padding: 24px 50px;
+            }
+
+            h1 {
+                font-size: 1.6em;
+            }
+
+            h2 {
+                font-size: 1.3em;
+            }
+
+            .nav-arrow {
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+            }
+
+            .nav-left {
+                left: 6px;
+            }
+
+            .nav-right {
+                right: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="pres" id="pres">
+
+        <!-- 0: Portada -->
+        <div class="slide active">
+            <div class="card"
+                style="background:linear-gradient(135deg,var(--azul),#1a6b8a);color:#fff;text-align:center;padding:44px; position:relative; overflow:hidden;">
+                <div class="badge" style="position:relative; z-index:2;">Matemática - Tercero Básico - Lección 9</div>
+                <h1 style="color:#fff;margin-top:10px; position:relative; z-index:2;">Triángulo Rectángulo y Razones
+                    Trigonométricas</h1>
+
+                <div
+                    style="display:flex; justify-content:center; align-items:center; gap:25px; margin:20px auto; position:relative; z-index:2;">
+                    <!-- Grupo Izquierdo -->
+                    <div
+                        style="text-align:right; font-size:1.1em; font-weight:bold; color:var(--naranja); line-height:2.2;">
+                        <div>Seno</div>
+                        <div>Coseno</div>
+                        <div>Tangente</div>
+                    </div>
+
+                    <!-- SVG Triángulo -->
+                    <div class="svg-fig" style="margin:0;">
+                        <svg width="240" height="180" viewBox="-10 -10 240 180">
+                            <defs>
+                                <linearGradient id="gTri" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f7be00" stop-opacity="0.3" />
+                                    <stop offset="100%" stop-color="#db6015" stop-opacity="0.3" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Triángulo principal -->
+                            <polygon points="20,150 200,150 200,30" fill="url(#gTri)" stroke="#fff" stroke-width="3" />
+                            <!-- Ángulo recto -->
+                            <rect x="185" y="135" width="15" height="15" fill="none" stroke="#fff" stroke-width="2" />
+                            <!-- Ángulo agudo resaltado (alfa) -->
+                            <path d="M 50,150 A 30,30 0 0,0 45,133" fill="none" stroke="#f7be00" stroke-width="3" />
+                            <text x="60" y="145" fill="#f7be00" font-size="18" font-weight="bold">α</text>
+
+                            <!-- Ángulo agudo superior (beta) -->
+                            <path d="M 175,47 A 30,30 0 0,0 200,60" fill="none" stroke="#db6015" stroke-width="3" />
+                            <text x="175" y="75" fill="#db6015" font-size="18" font-weight="bold">β</text>
+                        </svg>
+                    </div>
+
+                    <!-- Grupo Derecho -->
+                    <div
+                        style="text-align:left; font-size:1.1em; font-weight:bold; color:var(--amarillo); line-height:2.2;">
+                        <div>Cosecante</div>
+                        <div>Secante</div>
+                        <div>Cotangente</div>
+                    </div>
+                </div>
+                <p style="color:rgba(255,255,255,.95);font-size:1.25em;margin-top:8px;font-weight:600">"Las razones
+                    trigonométricas nos permiten relacionar ángulos y lados."</p>
+            </div>
+        </div>
+
+        <!-- 1: Objetivos -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🎯</span>
+            <h2>Objetivos de Aprendizaje</h2>
+            <ul class="obj-list" style="max-width: 650px;">
+                <li>✅ Recordar qué es un <strong>triángulo rectángulo</strong>.</li>
+                <li>✅ Recordar el <strong>Teorema de Pitágoras</strong>.</li>
+                <li>✅ Definir las <strong>seis razones trigonométricas</strong>.</li>
+                <li>✅ Calcular razones a partir de <strong>lados conocidos</strong>.</li>
+                <li>✅ Determinar lados a partir de un <strong>ángulo y un lado</strong>.</li>
+            </ul>
+        </div>
+
+        <!-- 2: Repaso: Triángulo Rectángulo -->
+        <div class="slide">
+            <span class="emoji-big anim-float">📐</span>
+            <h2>¿Qué es un Triángulo Rectángulo?</h2>
+            <div class="card">
+                <p style="font-size:1.15em">Es un triángulo que tiene un <strong>ángulo de 90°</strong> (ángulo recto).
+                </p>
+                <div class="svg-fig" style="margin:20px auto">
+                    <svg width="400" height="260" viewBox="-60 -20 400 260">
+                        <!-- Triángulo -->
+                        <polygon points="50,180 250,180 250,30" fill="#f7be00" fill-opacity=".2" stroke="#244b5a"
+                            stroke-width="3" />
+                        <!-- Ángulo recto -->
+                        <rect x="235" y="165" width="15" height="15" fill="none" stroke="#993921" stroke-width="2" />
+                        <!-- Etiquetas de los lados (claramente separadas) -->
+                        <text x="135" y="90" fill="#db6015" font-size="18" font-weight="bold" text-anchor="middle"
+                            transform="rotate(-36.87, 135, 90)">Hipotenusa (lado más largo)</text>
+                        <text x="280" y="105" fill="#244b5a" font-size="16" font-weight="bold" text-anchor="middle"
+                            transform="rotate(270, 280, 105)">Cateto Opuesto</text>
+                        <text x="150" y="210" fill="#244b5a" font-size="16" font-weight="bold"
+                            text-anchor="middle">Cateto Adyacente</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3: Repaso: Teorema de Pitágoras -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🧠</span>
+            <h2>Teorema de Pitágoras</h2>
+            <div class="card">
+                <p style="font-size:1.1em;margin-bottom:14px">Relaciona los tres lados de un triángulo rectángulo.<br>La
+                    suma del cuadrado de los catetos es igual al cuadrado de la hipotenusa.</p>
+
+                <div class="svg-fig" style="margin:20px auto">
+                    <svg width="220" height="160" viewBox="0 0 220 160">
+                        <polygon points="20,130 180,130 180,10" fill="none" stroke="#244b5a" stroke-width="3" />
+                        <rect x="165" y="115" width="15" height="15" fill="none" stroke="#993921" stroke-width="2" />
+                        <text x="90" y="60" fill="#db6015" font-size="16" font-weight="bold">c</text>
+                        <text x="100" y="150" fill="#244b5a" font-size="16" font-weight="bold">a</text>
+                        <text x="195" y="75" fill="#244b5a" font-size="16" font-weight="bold">b</text>
+                    </svg>
+                </div>
+
+                <div class="formula-box">
+                    <p class="formula">a² + b² = c²</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4: Razones Trigonométricas -->
+        <div class="slide">
+            <h2>Razones Trigonométricas</h2>
+            <div class="card" style="max-width: 820px;">
+                <p style="margin-bottom: 12px;">Definición desde un ángulo agudo <strong>α</strong>:</p>
+                <div class="flex-row">
+                    <div class="svg-fig" style="margin:0; flex-shrink: 0;">
+                        <svg width="280" height="200" viewBox="-30 -20 300 220">
+                            <!-- Triángulo -->
+                            <polygon points="0,160 200,160 200,10" fill="#f0f8ff" stroke="#244b5a" stroke-width="2.5" />
+                            <rect x="185" y="145" width="15" height="15" fill="none" stroke="#993921"
+                                stroke-width="1.5" />
+                            <!-- Ángulo alfa con arco simple -->
+                            <path d="M 50,160 A 50,50 0 0,0 40,130" fill="none" stroke="#db6015" stroke-width="2" />
+                            <text x="55" y="152" fill="#db6015" font-size="18" font-weight="bold">α</text>
+
+                            <!-- Etiquetas de los lados (no tapan líneas) -->
+                            <text x="85" y="70" fill="#244b5a" font-size="14" font-weight="bold" text-anchor="middle"
+                                transform="rotate(-38, 85, 70)">Hipotenusa</text>
+                            <text x="225" y="85" fill="#993921" font-size="14" font-weight="bold" text-anchor="middle"
+                                transform="rotate(270, 225, 85)">Cateto Opuesto</text>
+                            <text x="100" y="185" fill="#f7be00" font-size="14" font-weight="bold"
+                                text-anchor="middle">Cateto Adyacente</text>
+                        </svg>
+                    </div>
+
+                    <div style="flex: 1; min-width: 320px;">
+                        <table class="trig-table">
+                            <tr>
+                                <th>Principales</th>
+                                <th>Recíprocas</th>
+                            </tr>
+                            <tr>
+                                <td class="ratio-def">sen(α) = <div class="frac">
+                                        <span>Opuesto</span><span>Hipotenusa</span>
+                                    </div>
+                                </td>
+                                <td class="ratio-def">csc(α) = <div class="frac">
+                                        <span>Hipotenusa</span><span>Opuesto</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ratio-def">cos(α) = <div class="frac">
+                                        <span>Adyacente</span><span>Hipotenusa</span>
+                                    </div>
+                                </td>
+                                <td class="ratio-def">sec(α) = <div class="frac">
+                                        <span>Hipotenusa</span><span>Adyacente</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ratio-def">tan(α) = <div class="frac">
+                                        <span>Opuesto</span><span>Adyacente</span>
+                                    </div>
+                                </td>
+                                <td class="ratio-def">cot(α) = <div class="frac">
+                                        <span>Adyacente</span><span>Opuesto</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5: Ejemplo 1 -->
+        <div class="slide">
+            <h2>Ejemplo 1 – Razones desde α</h2>
+            <div class="card" style="max-width: 850px;">
+                <div class="flex-row">
+                    <div class="svg-fig" style="margin:0; flex-shrink: 0;">
+                        <svg width="250" height="200" viewBox="-30 -20 280 220">
+                            <!-- Triángulo -->
+                            <polygon points="0,160 150,160 150,10" fill="#f0f8ff" stroke="#244b5a" stroke-width="2.5" />
+                            <rect x="135" y="145" width="15" height="15" fill="none" stroke="#993921"
+                                stroke-width="1.5" />
+                            <!-- Ángulo alfa -->
+                            <path d="M 30,160 A 30,30 0 0,0 23,138" fill="none" stroke="#db6015" stroke-width="2" />
+                            <text x="40" y="152" fill="#db6015" font-size="16" font-weight="bold">α</text>
+
+                            <!-- Medidas -->
+                            <text x="60" y="70" fill="#244b5a" font-size="16" font-weight="bold" text-anchor="middle"
+                                transform="rotate(-46, 60, 70)">13 (Hipotenusa)</text>
+                            <text x="175" y="85" fill="#db6015" font-size="16" font-weight="bold" text-anchor="middle"
+                                transform="rotate(270, 175, 85)">5 (Opuesto)</text>
+                            <text x="75" y="185" fill="#f7be00" font-size="16" font-weight="bold"
+                                text-anchor="middle">12 (Adyacente)</text>
+                        </svg>
+                    </div>
+
+                    <div style="flex: 1; min-width: 320px;">
+                        <table class="trig-table">
+                            <tr>
+                                <th>Principales</th>
+                                <th>Recíprocas</th>
+                            </tr>
+                            <tr>
+                                <td class="ratio-def">sen(α) = <div class="frac"><span>5</span><span>13</span></div>
+                                </td>
+                                <td class="ratio-def">csc(α) = <div class="frac"><span>13</span><span>5</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ratio-def">cos(α) = <div class="frac"><span>12</span><span>13</span></div>
+                                </td>
+                                <td class="ratio-def">sec(α) = <div class="frac"><span>13</span><span>12</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ratio-def">tan(α) = <div class="frac"><span>5</span><span>12</span></div>
+                                </td>
+                                <td class="ratio-def">cot(α) = <div class="frac"><span>12</span><span>5</span></div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6: Ejemplo 2 -->
+        <div class="slide">
+            <h2>Ejemplo 2 – Razones desde β</h2>
+            <div class="card" style="max-width: 850px;">
+                <p style="margin-bottom: 12px; color: #666;">En el mismo triángulo, ahora vemos desde el otro ángulo
+                    agudo <strong>β</strong>.</p>
+                <div class="flex-row">
+                    <div class="svg-fig" style="margin:0; flex-shrink: 0;">
+                        <svg width="250" height="200" viewBox="-30 -20 280 220">
+                            <!-- Triángulo -->
+                            <polygon points="0,160 150,160 150,10" fill="#f0f8ff" stroke="#244b5a" stroke-width="2.5" />
+                            <rect x="135" y="145" width="15" height="15" fill="none" stroke="#993921"
+                                stroke-width="1.5" />
+                            <!-- Ángulo beta -->
+                            <path d="M 150,40 A 30,30 0 0,0 128,30" fill="none" stroke="#db6015" stroke-width="2" />
+                            <text x="135" y="60" fill="#db6015" font-size="16" font-weight="bold">β</text>
+
+                            <!-- Medidas -->
+                            <text x="60" y="70" fill="#244b5a" font-size="16" font-weight="bold" text-anchor="middle"
+                                transform="rotate(-46, 60, 70)">13 (Hipotenusa)</text>
+                            <text x="175" y="85" fill="#f7be00" font-size="16" font-weight="bold" text-anchor="middle"
+                                transform="rotate(270, 175, 85)">5 (Adyacente)</text>
+                            <text x="75" y="185" fill="#db6015" font-size="16" font-weight="bold"
+                                text-anchor="middle">12 (Opuesto)</text>
+                        </svg>
+                    </div>
+
+                    <div style="flex: 1; min-width: 320px;">
+                        <table class="trig-table">
+                            <tr>
+                                <th>Principales</th>
+                                <th>Recíprocas</th>
+                            </tr>
+                            <tr>
+                                <td class="ratio-def">sen(β) = <div class="frac"><span>12</span><span>13</span></div>
+                                </td>
+                                <td class="ratio-def">csc(β) = <div class="frac"><span>13</span><span>12</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ratio-def">cos(β) = <div class="frac"><span>5</span><span>13</span></div>
+                                </td>
+                                <td class="ratio-def">sec(β) = <div class="frac"><span>13</span><span>5</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ratio-def">tan(β) = <div class="frac"><span>12</span><span>5</span></div>
+                                </td>
+                                <td class="ratio-def">cot(β) = <div class="frac"><span>5</span><span>12</span></div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7: Ejemplo 3 -->
+        <div class="slide">
+            <h2>Ejemplo 3 – Encontrar Lados</h2>
+            <div class="card">
+                <div class="svg-fig">
+                    <svg width="300" height="200" viewBox="-30 -20 330 220">
+                        <!-- Triángulo escalado 30° -->
+                        <polygon points="0,160 250,160 250,20" fill="#f0f8ff" stroke="#244b5a" stroke-width="2.5" />
+                        <rect x="235" y="145" width="15" height="15" fill="none" stroke="#993921" stroke-width="1.5" />
+                        <!-- Ángulo 30° -->
+                        <path d="M 40,160 A 40,40 0 0,0 35,140" fill="none" stroke="#db6015" stroke-width="2" />
+                        <text x="50" y="152" fill="#db6015" font-size="16" font-weight="bold">30°</text>
+                        <!-- Lados dados y por encontrar -->
+                        <text x="110" y="80" fill="#244b5a" font-size="16" font-weight="bold" text-anchor="middle"
+                            transform="rotate(-29, 110, 80)">10</text>
+                        <text x="270" y="90" fill="#993921" font-size="18" font-weight="bold" text-anchor="middle"
+                            transform="rotate(270, 270, 90)">Opuesto</text>
+                        <text x="125" y="185" fill="#f7be00" font-size="18" font-weight="bold"
+                            text-anchor="middle">Adyacente</text>
+                    </svg>
+                </div>
+                <div class="step-box" style="text-align: center;">
+                    <p class="step"><strong>1. Opuesto (con Seno)</strong></p>
+                    <p class="step" style="display:flex; align-items:center; justify-content:center;">sen(30°) = <span
+                            class="frac"><span>Opuesto</span><span>10</span></span></p>
+                    <p class="step">Opuesto = 10 × sen(30°) = <strong>5</strong></p>
+
+                    <hr style="margin: 10px 0; border: none; border-top: 1px dashed #ccc;">
+
+                    <p class="step"><strong>2. Adyacente (con Coseno)</strong></p>
+                    <p class="step" style="display:flex; align-items:center; justify-content:center;">cos(30°) = <span
+                            class="frac"><span>Adyacente</span><span>10</span></span></p>
+                    <p class="step">Adyacente = 10 × cos(30°) ≈ <strong>8.66</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8: Ejemplo 4 -->
+        <div class="slide">
+            <h2>Ejemplo 4 – Encontrar Lados</h2>
+            <div class="card">
+                <div class="svg-fig">
+                    <svg width="250" height="230" viewBox="-30 -20 280 250">
+                        <!-- Triángulo isósceles 45° -->
+                        <polygon points="0,200 180,200 180,20" fill="#f0f8ff" stroke="#244b5a" stroke-width="2.5" />
+                        <rect x="165" y="185" width="15" height="15" fill="none" stroke="#993921" stroke-width="1.5" />
+                        <!-- Ángulo 45° -->
+                        <path d="M 40,200 A 40,40 0 0,0 28,172" fill="none" stroke="#db6015" stroke-width="2" />
+                        <text x="50" y="190" fill="#db6015" font-size="16" font-weight="bold">45°</text>
+                        <!-- Lados dados y por encontrar -->
+                        <text x="75" y="95" fill="#244b5a" font-size="18" font-weight="bold" text-anchor="middle"
+                            transform="rotate(-45, 75, 95)">Hipotenusa</text>
+                        <text x="210" y="110" fill="#993921" font-size="18" font-weight="bold" text-anchor="middle"
+                            transform="rotate(270, 210, 110)">Opuesto</text>
+                        <text x="90" y="225" fill="#f7be00" font-size="16" font-weight="bold"
+                            text-anchor="middle">8</text>
+                    </svg>
+                </div>
+                <div class="step-box" style="text-align: center;">
+                    <p class="step"><strong>1. Opuesto (con Tangente)</strong></p>
+                    <p class="step" style="display:flex; align-items:center; justify-content:center;">tan(45°) = <span
+                            class="frac"><span>Opuesto</span><span>8</span></span></p>
+                    <p class="step">Opuesto = 8 × tan(45°) = <strong>8</strong></p>
+
+                    <hr style="margin: 10px 0; border: none; border-top: 1px dashed #ccc;">
+
+                    <p class="step"><strong>2. Hipotenusa (con Coseno)</strong></p>
+                    <p class="step" style="display:flex; align-items:center; justify-content:center;">cos(45°) = <span
+                            class="frac"><span>8</span><span>Hipotenusa</span></span></p>
+                    <p class="step">Hipotenusa = 8 / cos(45°) ≈ <strong>11.31</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9: Actividad de comprensión -->
+        <div class="slide" style="justify-content:flex-start;padding-top:24px">
+            <span class="emoji-big anim-float">🎯</span>
+            <h2>Actividad de Comprensión</h2>
+            <div class="card"
+                style="max-width:700px;width:100%; display:flex; flex-direction:column; max-height:calc(100vh - 140px);">
+                <div class="qbox" id="quiz1" style="overflow-y:auto; padding-right:10px;">
+                    <div class="q-item" id="q1_0">
+                        <p class="q-text">1. ¿Qué razón trigonométrica relaciona el <strong>cateto opuesto</strong> y la
+                            <strong>hipotenusa</strong>?
+                        </p>
+                        <div class="q-opts">
+                            <button class="q-btn" data-qi="0" data-oi="0">Seno</button>
+                            <button class="q-btn" data-qi="0" data-oi="1">Coseno</button>
+                            <button class="q-btn" data-qi="0" data-oi="2">Tangente</button>
+                        </div>
+                        <div class="q-fb" id="fb1_0"></div>
+                        <button class="retry" id="rt1_0">🔄 Intentar de nuevo</button>
+                    </div>
+                    <div class="q-item hidden" id="q1_1">
+                        <p class="q-text">2. Si el ángulo cambia, ¿los catetos opuesto y adyacente cambian de posición?
+                        </p>
+                        <div class="q-opts">
+                            <button class="q-btn" data-qi="1" data-oi="0">Sí, dependen del ángulo de referencia</button>
+                            <button class="q-btn" data-qi="1" data-oi="1">No, la hipotenusa es la que cambia</button>
+                            <button class="q-btn" data-qi="1" data-oi="2">No, siempre están en el mismo lugar</button>
+                        </div>
+                        <div class="q-fb" id="fb1_1"></div>
+                        <button class="retry" id="rt1_1">🔄 Intentar de nuevo</button>
+                    </div>
+                    <div class="q-item hidden" id="q1_2">
+                        <p class="q-text">3. Si conoces el cateto adyacente y la hipotenusa, ¿qué razón usarías para
+                            buscar una relación con el ángulo?</p>
+                        <div class="q-opts">
+                            <button class="q-btn" data-qi="2" data-oi="0">Tangente</button>
+                            <button class="q-btn" data-qi="2" data-oi="1">Coseno</button>
+                            <button class="q-btn" data-qi="2" data-oi="2">Seno</button>
+                        </div>
+                        <div class="q-fb" id="fb1_2"></div>
+                        <button class="retry" id="rt1_2">🔄 Intentar de nuevo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10: Juego - Detective Trigonométrico -->
+        <div class="slide" style="justify-content:flex-start;padding-top:24px">
+            <span class="emoji-big anim-float">🕵️‍♂️</span>
+            <h2>Detective Trigonométrico</h2>
+            <div class="card"
+                style="max-width:720px;width:100%; display:flex; flex-direction:column; max-height:calc(100vh - 140px);">
+                <p style="margin-bottom:14px;color:#666; text-align:center;">Selecciona la razón trigonométrica
+                    correcta para el ángulo
+                    <strong>α</strong>.
+                </p>
+                <div class="svg-fig" style="margin: 0 auto 16px;">
+                    <svg width="200" height="150" viewBox="-20 -20 220 170">
+                        <!-- Triángulo 3-4-5 escalado -->
+                        <polygon points="0,120 160,120 160,0" fill="#f0f8ff" stroke="#244b5a" stroke-width="2.5" />
+                        <rect x="145" y="105" width="15" height="15" fill="none" stroke="#993921" stroke-width="1.5" />
+                        <!-- Ángulo alfa -->
+                        <path d="M 30,120 A 30,30 0 0,0 24,102" fill="none" stroke="#db6015" stroke-width="2" />
+                        <text x="35" y="112" fill="#db6015" font-size="16" font-weight="bold">α</text>
+                        <!-- Medidas (3, 4, 5) -->
+                        <text x="50" y="50" fill="#244b5a" font-size="16" font-weight="bold"
+                            transform="rotate(-36.8, 50, 50)">5</text>
+                        <text x="175" y="65" fill="#993921" font-size="16" font-weight="bold">3</text>
+                        <text x="80" y="145" fill="#f7be00" font-size="16" font-weight="bold"
+                            text-anchor="middle">4</text>
+                    </svg>
+                </div>
+                <div style="overflow-y:auto; padding-right:10px; flex: 1;">
+                    <div id="gameArea">
+                        <div class="g-card" id="g0">
+                            <div class="g-expr">sen(α)</div>
+                            <div class="g-opts">
+                                <button data-gi="0" data-ans="3/5">3/5</button>
+                                <button data-gi="0" data-ans="4/5">4/5</button>
+                                <button data-gi="0" data-ans="3/4">3/4</button>
+                            </div>
+                            <div class="g-fb" id="gfb0"></div>
+                        </div>
+                        <div class="g-card" id="g1">
+                            <div class="g-expr">cos(α)</div>
+                            <div class="g-opts">
+                                <button data-gi="1" data-ans="3/5">3/5</button>
+                                <button data-gi="1" data-ans="4/5">4/5</button>
+                                <button data-gi="1" data-ans="4/3">4/3</button>
+                            </div>
+                            <div class="g-fb" id="gfb1"></div>
+                        </div>
+                        <div class="g-card" id="g2">
+                            <div class="g-expr">tan(α)</div>
+                            <div class="g-opts">
+                                <button data-gi="2" data-ans="4/3">4/3</button>
+                                <button data-gi="2" data-ans="3/4">3/4</button>
+                                <button data-gi="2" data-ans="3/5">3/5</button>
+                            </div>
+                            <div class="g-fb" id="gfb2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11: Aplicación Práctica -->
+        <div class="slide" style="justify-content:flex-start;padding-top:24px">
+            <span class="emoji-big anim-float">💡</span>
+            <h2>Aplicación Práctica</h2>
+            <div class="card" style="overflow-y:auto; max-width:720px;">
+                <p style="text-align:center; margin-bottom: 20px;">Calcula la altura del edificio usando la
+                    información
+                    del dibujo.</p>
+                <div class="svg-fig">
+                    <svg width="350" height="220" viewBox="-30 -40 380 260">
+                        <!-- Suelo -->
+                        <line x1="0" y1="180" x2="350" y2="180" stroke="#db6015" stroke-width="3" />
+                        <!-- Edificio (Rectángulo) -->
+                        <polygon points="250,180 320,180 320,30 250,30" fill="#244b5a" fill-opacity="0.8"
+                            stroke="#1a6b8a" stroke-width="2" />
+                        <rect x="250" y="30" width="70" height="150" fill="none" stroke="#244b5a" stroke-width="2" />
+                        <!-- Triángulo imaginario -->
+                        <polygon points="50,180 250,180 250,30" fill="none" stroke="#f7be00" stroke-width="3"
+                            stroke-dasharray="5,5" />
+                        <!-- Ángulo y observador -->
+                        <circle cx="50" cy="180" r="4" fill="#993921" />
+                        <path d="M 90,180 A 40,40 0 0,0 80,158" fill="none" stroke="#db6015" stroke-width="2" />
+                        <text x="100" y="170" fill="#db6015" font-size="16" font-weight="bold">37°</text>
+                        <!-- Distancia -->
+                        <text x="150" y="205" fill="#f7be00" font-size="16" font-weight="bold"
+                            text-anchor="middle">Distancia al edificio = 40 m</text>
+                        <text x="195" y="115" fill="#db6015" font-size="18" font-weight="bold"
+                            text-anchor="middle">Altura
+                            (?) </text>
+                    </svg>
+                </div>
+                <div class="step-box" style="background:var(--blanco); border:2px solid var(--azul); margin-top:10px;">
+                    <p class="step">Conocemos el <strong>Cateto Adyacente = 40</strong> y el ángulo
+                        <strong>37°</strong>.
+                    </p>
+                    <p class="step">Queremos el <strong>Cateto Opuesto</strong>.</p>
+                    <p class="step">Usamos: tan(37°) ≈ 0.75.</p>
+                    <p class="step"><strong>¿Cuál es la altura del edificio?</strong></p>
+                    <div style="display:flex; gap:8px; align-items:center; margin-top:12px; justify-content:center;">
+                        <span>Altura =</span>
+                        <input type="number" id="ap1"
+                            style="width:100px; padding:8px; border:2px solid #ccc; border-radius:8px; font-size:1em; text-align:center"
+                            placeholder="?">
+                        <span>m</span>
+                        <button onclick="checkAp(1,30)"
+                            style="padding:8px 16px; background:var(--naranja); color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:600">Verificar</button>
+                    </div>
+                    <div id="apfb1" style="margin-top:8px; font-weight:600; text-align:center;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 12: Repaso Final -->
+    <div class="slide" style="justify-content:flex-start;padding-top:24px">
+        <span class="emoji-big">📝</span>
+        <h2>Repaso Final</h2>
+        <div class="card"
+            style="max-width:700px;width:100%; display:flex; flex-direction:column; overflow-y:auto; max-height:calc(100vh - 140px);">
+            <div class="qbox" id="quiz2">
+                <div class="q-item" id="q2_0">
+                    <p class="q-text">1. En un triángulo rectángulo, la <strong>hipotenusa</strong> siempre es
+                        el
+                        lado...</p>
+                    <div class="q-opts">
+                        <button class="q-btn" data-qi="0" data-oi="0">Más corto</button>
+                        <button class="q-btn" data-qi="0" data-oi="1">Opuesto al ángulo recto (y el más
+                            largo)</button>
+                        <button class="q-btn" data-qi="0" data-oi="2">Que forma los 90 grados</button>
+                    </div>
+                    <div class="q-fb" id="fb2_0"></div>
+                    <button class="retry" id="rt2_0">🔄 Intentar de nuevo</button>
+                </div>
+                <div class="q-item hidden" id="q2_1">
+                    <p class="q-text">2. Si un cateto mide 6 y el otro 8, ¿cuánto mide la hipotenusa? (a² + b² =
+                        c²)
+                    </p>
+                    <div class="q-opts">
+                        <button class="q-btn" data-qi="1" data-oi="0">14</button>
+                        <button class="q-btn" data-qi="1" data-oi="1">10</button>
+                        <button class="q-btn" data-qi="1" data-oi="2">100</button>
+                    </div>
+                    <div class="q-fb" id="fb2_1"></div>
+                    <button class="retry" id="rt2_1">🔄 Intentar de nuevo</button>
+                </div>
+                <div class="q-item hidden" id="q2_2">
+                    <p class="q-text">3. Si el seno de α es Opuesto / Hipotenusa, ¿cuál es su recíproca
+                        (Cosecante)?
+                    </p>
+                    <div class="q-opts">
+                        <button class="q-btn" data-qi="2" data-oi="0">Adyacente / Hipotenusa</button>
+                        <button class="q-btn" data-qi="2" data-oi="1">Opuesto / Adyacente</button>
+                        <button class="q-btn" data-qi="2" data-oi="2">Hipotenusa / Opuesto</button>
+                    </div>
+                    <div class="q-fb" id="fb2_2"></div>
+                    <button class="retry" id="rt2_2">🔄 Intentar de nuevo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 13: Metacognición -->
+    <div class="slide">
+        <span class="emoji-big anim-float">🪞</span>
+        <h2>Metacognición</h2>
+        <ul class="meta-list">
+            <li><span class="ic">🌟</span>¿Desde qué ángulo me resulta más claro trabajar?</li>
+            <li><span class="ic">🤔</span>¿Qué razón trigonométrica me confunde más?</li>
+            <li><span class="ic">🧩</span>¿Cómo verifico que he elegido el cateto opuesto correcto?</li>
+        </ul>
+        <div class="hl-blue" style="margin-top:24px;max-width:500px">Reconocer tus áreas de mejora<br>es el
+            primer
+            paso para dominar cualquier tema 💪</div>
+    </div>
+
+    <!-- 14: Cierre -->
+    <div class="slide">
+        <div class="card"
+            style="background:linear-gradient(135deg,var(--azul),#1a6b8a);color:#fff;text-align:center;padding:50px">
+            <span style="font-size:5em;display:block;margin-bottom:16px">📐</span>
+            <h1 style="color:#fff">¡Felicidades!</h1>
+            <p style="color:rgba(255,255,255,.9);font-size:1.3em;margin-top:14px">"¡Ahora puedes relacionar
+                ángulos<br>y lados con precisión trigonométrica!"</p>
+
+            <div style="margin-top:28px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
+                <div style="background:rgba(255,255,255,.15);padding:14px 22px;border-radius:14px">
+                    <strong>sen(α)</strong><br>O / H
+                </div>
+                <div style="background:rgba(255,255,255,.15);padding:14px 22px;border-radius:14px">
+                    <strong>cos(α)</strong><br>A / H
+                </div>
+                <div style="background:rgba(255,255,255,.15);padding:14px 22px;border-radius:14px">
+                    <strong>tan(α)</strong><br>O / A
+                </div>
+            </div>
+
+            <div
+                style="background:var(--naranja);color:#fff;padding:20px 40px;border-radius:16px;margin-top:30px;display:inline-block;box-shadow:0 8px 24px rgba(219,96,21,.4);border:3px solid var(--amarillo)">
+                <p
+                    style="font-size:1.1em;font-weight:800;letter-spacing:2px;margin-bottom:4px;text-shadow:1px 1px 2px rgba(0,0,0,0.2)">
+                    COLEGIO ESCOLARIS
+                </p>
+                <p style="font-size:1.4em;font-weight:800;text-shadow:1px 1px 2px rgba(0,0,0,0.2)">
+                    ¡SIGUE ADELANTE!
+                </p>
+            </div>
+        </div>
+    </div>
+    </div><!-- /pres -->
+
+    <button class="nav-arrow nav-left" id="prevBtn" disabled>&#10094;</button>
+    <button class="nav-arrow nav-right" id="nextBtn">&#10095;</button>
+    <div class="progress-bar" id="progBar"></div>
+    <div class="slide-num" id="slideNum"></div>
+
+    <script>
+        (function () {
+            var slides = document.querySelectorAll('.slide'), total = slides.length, cur = 0;
+            var prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+            var progBar = document.getElementById('progBar'), slideNum = document.getElementById('slideNum');
+
+            function goTo(dir) {
+                slides[cur].classList.remove('active');
+                if (dir > 0) slides[cur].classList.add('exit-left');
+                setTimeout(function () { for (var i = 0; i < total; i++)slides[i].classList.remove('exit-left'); }, 500);
+                cur += dir;
+                slides[cur].classList.add('active');
+                prevBtn.disabled = (cur === 0);
+                nextBtn.disabled = (cur === total - 1);
+                progBar.style.width = ((cur / (total - 1)) * 100) + '%';
+                slideNum.textContent = (cur + 1) + ' / ' + total;
+            }
+            prevBtn.addEventListener('click', function () { if (cur > 0) goTo(-1); });
+            nextBtn.addEventListener('click', function () { if (cur < total - 1) goTo(1); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight' && cur < total - 1) goTo(1);
+                if (e.key === 'ArrowLeft' && cur > 0) goTo(-1);
+            });
+            progBar.style.width = '0%';
+            slideNum.textContent = '1 / ' + total;
+
+            // ===== QUIZ 1 (Comprensión) =====
+            var q1Answers = [0, 0, 1];
+            var q1FbOk = [
+                '¡Correcto! El seno relaciona el cateto opuesto con la hipotenusa.',
+                '¡Exacto! El cateto opuesto depende del ángulo desde el cual estemos mirando.',
+                '¡Muy bien! El coseno relaciona el cateto adyacente con la hipotenusa.'
+            ];
+            var q1FbNo = [
+                'Recuerda: El Coseno usa el adyacente y la Tangente no usa la hipotenusa.',
+                'Ojo: El cateto que está enfrente (opuesto) para un ángulo es el adyacente para el otro.',
+                'Revisa: El Seno usa el opuesto y la Tangente no usa la hipotenusa.'
+            ];
+            var quiz1 = document.getElementById('quiz1');
+            quiz1.addEventListener('click', function (e) {
+                var btn = e.target; if (!btn.classList.contains('q-btn') || btn.disabled) return;
+                var qi = parseInt(btn.getAttribute('data-qi')), oi = parseInt(btn.getAttribute('data-oi'));
+                handleQuiz('q1', 'fb1', 'rt1', qi, oi, q1Answers, q1FbOk, q1FbNo);
+            });
+            for (var i = 0; i < 3; i++) {
+                (function (idx) {
+                    document.getElementById('rt1_' + idx).addEventListener('click', function () { resetQuestion('q1', 'fb1', 'rt1', idx); });
+                })(i);
+            }
+
+            // ===== QUIZ 2 (Repaso Final) =====
+            var q2Answers = [1, 1, 2];
+            var q2FbOk = [
+                '¡Perfecto! La hipotenusa siempre es el lado más largo y está frente al ángulo de 90°.',
+                '¡Excelente! 6² + 8² = 36 + 64 = 100. La raíz cuadrada de 100 es 10.',
+                '¡Correcto! La cosecante es invertir la fracción del seno (Hip/Op).'
+            ];
+            var q2FbNo = [
+                'Recuerda: El ángulo recto está formado por los catetos, el lado opuesto a él es la hipotenusa.',
+                'Intenta otra vez: 36 + 64 = 100. ¿Qué número multiplicado por sí mismo da 100?',
+                'Ojo: Solo debes invertir el numerador y el denominador del Seno (Op/Hip -> Hip/Op).'
+            ];
+            var quiz2 = document.getElementById('quiz2');
+            quiz2.addEventListener('click', function (e) {
+                var btn = e.target; if (!btn.classList.contains('q-btn') || btn.disabled) return;
+                var qi = parseInt(btn.getAttribute('data-qi')), oi = parseInt(btn.getAttribute('data-oi'));
+                handleQuiz('q2', 'fb2', 'rt2', qi, oi, q2Answers, q2FbOk, q2FbNo);
+            });
+            for (var j = 0; j < 3; j++) {
+                (function (idx) {
+                    document.getElementById('rt2_' + idx).addEventListener('click', function () { resetQuestion('q2', 'fb2', 'rt2', idx); });
+                })(j);
+            }
+
+            function handleQuiz(prefix, fbPrefix, rtPrefix, qi, oi, answers, fbOk, fbNo) {
+                var item = document.getElementById(prefix + '_' + qi);
+                var btns = item.querySelectorAll('.q-btn');
+                var fb = document.getElementById(fbPrefix + '_' + qi);
+                var retry = document.getElementById(rtPrefix + '_' + qi);
+                var correct = answers[qi];
+                for (var b = 0; b < btns.length; b++) {
+                    btns[b].disabled = true;
+                    var boi = parseInt(btns[b].getAttribute('data-oi'));
+                    if (boi === correct) btns[b].classList.add('ok');
+                    if (boi === oi && oi !== correct) btns[b].classList.add('no');
+                }
+                if (oi === correct) {
+                    fb.className = 'q-fb show good'; fb.textContent = '✅ ' + fbOk[qi];
+                    var nextQ = document.getElementById(prefix + '_' + (qi + 1));
+                    if (nextQ) setTimeout(function () { nextQ.classList.remove('hidden'); }, 1200);
+                } else {
+                    fb.className = 'q-fb show bad'; fb.textContent = '❌ ' + fbNo[qi];
+                    retry.style.display = 'block';
+                }
+            }
+            function resetQuestion(prefix, fbPrefix, rtPrefix, qi) {
+                var item = document.getElementById(prefix + '_' + qi);
+                var btns = item.querySelectorAll('.q-btn');
+                for (var b = 0; b < btns.length; b++) { btns[b].disabled = false; btns[b].classList.remove('ok', 'no'); }
+                var fb = document.getElementById(fbPrefix + '_' + qi);
+                fb.className = 'q-fb'; fb.textContent = '';
+                document.getElementById(rtPrefix + '_' + qi).style.display = 'none';
+            }
+
+            // ===== GAME (Detective Trigonométrico) =====
+            var gameCorrect = ['3/5', '4/5', '3/4'];
+            var gameReason = [
+                'Seno = Opuesto/Hipotenusa = 3/5',
+                'Coseno = Adyacente/Hipotenusa = 4/5',
+                'Tangente = Opuesto/Adyacente = 3/4'
+            ];
+            var gameArea = document.getElementById('gameArea');
+            if (gameArea) {
+                gameArea.addEventListener('click', function (e) {
+                    var btn = e.target; if (btn.tagName !== 'BUTTON' || btn.disabled) return;
+                    var gi = parseInt(btn.getAttribute('data-gi')), choice = btn.getAttribute('data-ans');
+                    if (isNaN(gi) || !choice) return;
+                    var card = document.getElementById('g' + gi), allBtns = card.querySelectorAll('.g-opts button');
+                    var fb = document.getElementById('gfb' + gi), correct = gameCorrect[gi];
+                    if (choice === correct) {
+                        for (var b = 0; b < allBtns.length; b++) { allBtns[b].disabled = true; if (allBtns[b].getAttribute('data-ans') === correct) allBtns[b].classList.add('ok'); }
+                        fb.style.color = '#2d8659'; fb.textContent = '✅ ¡Correcto! ' + gameReason[gi];
+                    } else {
+                        for (var b = 0; b < allBtns.length; b++) { allBtns[b].disabled = true; if (allBtns[b].getAttribute('data-ans') === correct) allBtns[b].classList.add('ok'); if (allBtns[b] === btn) allBtns[b].classList.add('no'); }
+                        fb.style.color = '#993921'; fb.textContent = '❌ Incorrecto. ' + gameReason[gi];
+                        setTimeout(function () { for (var b = 0; b < allBtns.length; b++) { allBtns[b].disabled = false; allBtns[b].classList.remove('ok', 'no'); } fb.textContent = ''; }, 2500);
+                    }
+                });
+            }
+
+            // ===== APLICACIÓN PRÁCTICA =====
+            window.checkAp = function (id, correctVal) {
+                var input = document.getElementById('ap' + id);
+                var fb = document.getElementById('apfb' + id);
+                var val = parseInt(input.value);
+                if (isNaN(val)) {
+                    fb.style.color = '#db6015';
+                    fb.textContent = '⚠️ Por favor, ingresa un número.';
+                    return;
+                }
+                if (val === correctVal) {
+                    fb.style.color = '#2d8659';
+                    fb.textContent = '✅ ¡Correcto! La altura es ' + correctVal + ' m. (40 × 0.75 = 30)';
+                    input.style.borderColor = '#2d8659';
+                    input.style.backgroundColor = '#e6f9ee';
+                    input.disabled = true;
+                    var nextBtn = input.nextElementSibling.nextElementSibling;
+                    if (nextBtn && nextBtn.tagName === 'BUTTON') {
+                        nextBtn.disabled = true;
+                        nextBtn.style.opacity = '0.5';
+                        nextBtn.style.cursor = 'default';
+                    }
+                } else {
+                    fb.style.color = '#993921';
+                    fb.textContent = '❌ Incorrecto. Multiplica 40 por la tangente (0.75).';
+                    input.style.borderColor = '#993921';
+                    input.style.backgroundColor = '#fde8e8';
+                }
+            };
+        })();
+    </script>
+</body>
+
+</html>
